@@ -158,7 +158,12 @@
         document.querySelector('[name="phone"]').value = phone;
         document.querySelector('[name="address"]').value = address;
         document.querySelector('.modal-title').textContent = 'Edit Customer';
-        document.querySelector('[name="create"]').textContent = 'Update Customer';
+        // mark the submit as edit to make server intent explicit
+        const submitBtn = document.querySelector('[name="create"]');
+        if (submitBtn) {
+            submitBtn.textContent = 'Update Customer';
+            submitBtn.name = 'edit';
+        }
         new bootstrap.Modal(document.getElementById('customerModal')).show();
     }
 
@@ -167,7 +172,11 @@
         document.getElementById('customerForm').reset();
         document.getElementById('editId').value = '';
         document.querySelector('.modal-title').textContent = 'Add Customer';
-        document.querySelector('[name="create"]').textContent = 'Save Customer';
+        const submitBtn = document.querySelector('[name="edit"]') || document.querySelector('[name="create"]');
+        if (submitBtn) {
+            submitBtn.textContent = 'Save Customer';
+            submitBtn.name = 'create';
+        }
     });
     </script>
 </body>

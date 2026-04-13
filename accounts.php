@@ -190,7 +190,11 @@
         document.querySelector('[name="balance"]').value = balance;
         document.querySelector('[name="status"]').value = status;
         document.querySelector('.modal-title').textContent = 'Edit Account';
-        document.querySelector('[name="create"]').textContent = 'Update Account';
+        const submitBtn = document.querySelector('[name="create"]');
+        if (submitBtn) {
+            submitBtn.textContent = 'Update Account';
+            submitBtn.name = 'edit';
+        }
         new bootstrap.Modal(document.getElementById('accountModal')).show();
     }
 
@@ -198,7 +202,11 @@
         document.getElementById('accountForm').reset();
         document.getElementById('editAccountId').value = '';
         document.querySelector('.modal-title').textContent = 'Add Account';
-        document.querySelector('[name="create"]').textContent = 'Save Account';
+        const submitBtn = document.querySelector('[name="edit"]') || document.querySelector('[name="create"]');
+        if (submitBtn) {
+            submitBtn.textContent = 'Save Account';
+            submitBtn.name = 'create';
+        }
     });
     <?php endif; ?>
     </script>

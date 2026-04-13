@@ -193,7 +193,11 @@
         document.querySelector('[name="interest_rate"]').value = interest_rate;
         document.querySelector('[name="status"]').value = status;
         document.querySelector('.modal-title').textContent = 'Edit Loan';
-        document.querySelector('[name="create"]').textContent = 'Update Loan';
+        const submitBtn = document.querySelector('[name="create"]');
+        if (submitBtn) {
+            submitBtn.textContent = 'Update Loan';
+            submitBtn.name = 'edit';
+        }
         new bootstrap.Modal(document.getElementById('loanModal')).show();
     }
 
@@ -201,7 +205,11 @@
         document.getElementById('loanForm').reset();
         document.getElementById('editLoanId').value = '';
         document.querySelector('.modal-title').textContent = 'Issue New Loan';
-        document.querySelector('[name="create"]').textContent = 'Save Loan';
+        const submitBtn = document.querySelector('[name="edit"]') || document.querySelector('[name="create"]');
+        if (submitBtn) {
+            submitBtn.textContent = 'Save Loan';
+            submitBtn.name = 'create';
+        }
     });
     <?php endif; ?>
     </script>
